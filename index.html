@@ -1,0 +1,643 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una Navidad Mágica 🎄</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  font-family:Georgia,serif;
+  color:white;
+  background:radial-gradient(ellipse at top,#28547c,#102846 55%,#061326);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:25px 12px;
+}
+
+.stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:
+  radial-gradient(2px 2px at 20% 30%,white,transparent),
+  radial-gradient(2px 2px at 70% 20%,#f7d98b,transparent),
+  radial-gradient(2px 2px at 40% 80%,white,transparent),
+  radial-gradient(2px 2px at 85% 65%,white,transparent);
+  background-size:250px 250px;
+  animation:twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:.3}
+  to{opacity:1}
+}
+
+.snow{
+  position:fixed;
+  top:-20px;
+  color:white;
+  pointer-events:none;
+  animation:fall linear infinite;
+  z-index:10;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+
+.card{
+  width:100%;
+  max-width:440px;
+  position:relative;
+  z-index:2;
+  text-align:center;
+  padding:30px 22px;
+  border:1px solid #d6b66d88;
+  border-radius:28px;
+  background:#07192ee8;
+  box-shadow:0 0 40px #e9c77d22;
+  backdrop-filter:blur(12px);
+}
+
+.top{
+  color:#f2d28c;
+  letter-spacing:4px;
+  font-size:11px;
+}
+
+h1{
+  margin-top:15px;
+  color:#f8dda1;
+  font-size:43px;
+  font-weight:normal;
+  text-shadow:0 0 20px #f8dda155;
+}
+
+.subtitle{
+  color:#d8e5f4;
+  margin-top:12px;
+  line-height:1.7;
+}
+
+.divider{
+  color:#e9c77d;
+  margin:20px;
+}
+
+/* MUÑECO DE NIEVE */
+
+.snowman-area{
+  height:205px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  margin:5px auto 12px;
+}
+
+.snowman{
+  position:relative;
+  width:125px;
+  height:165px;
+  transform:scale(.08);
+  animation:inflate 4s cubic-bezier(.2,.8,.3,1) forwards,
+  snowmanFloat 3s ease-in-out 4s infinite;
+}
+
+@keyframes inflate{
+  0%{transform:scale(.08)}
+  60%{transform:scale(1.12)}
+  80%{transform:scale(.94)}
+  100%{transform:scale(1)}
+}
+
+@keyframes snowmanFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -7px}
+}
+
+.snowman-body{
+  position:absolute;
+  bottom:0;
+  left:10px;
+  width:105px;
+  height:100px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 25%,white,#e7f3ff 70%,#b9cddd);
+  box-shadow:inset -8px -8px 15px #9db5c8;
+}
+
+.snowman-head{
+  position:absolute;
+  top:28px;
+  left:28px;
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 25%,white,#e7f3ff 75%,#b9cddd);
+  box-shadow:inset -5px -5px 10px #a8bdcf;
+}
+
+.hat{
+  position:absolute;
+  top:10px;
+  left:32px;
+  width:62px;
+  height:28px;
+  background:#151a25;
+  border-radius:5px 5px 2px 2px;
+  z-index:3;
+}
+
+.hat:after{
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  left:-8px;
+  width:78px;
+  height:8px;
+  background:#111722;
+  border-radius:5px;
+}
+
+.eye{
+  position:absolute;
+  top:24px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#182536;
+  z-index:4;
+}
+
+.eye.left{left:18px}
+.eye.right{right:18px}
+
+.nose{
+  position:absolute;
+  top:34px;
+  left:36px;
+  width:25px;
+  height:9px;
+  background:#f28a27;
+  clip-path:polygon(0 0,100% 50%,0 100%);
+  z-index:4;
+}
+
+.scarf{
+  position:absolute;
+  top:88px;
+  left:22px;
+  width:83px;
+  height:15px;
+  background:#c62839;
+  border-radius:8px;
+  z-index:5;
+}
+
+.scarf:after{
+  content:"";
+  position:absolute;
+  top:8px;
+  right:13px;
+  width:16px;
+  height:36px;
+  background:#c62839;
+  border-radius:5px;
+  transform:rotate(-8deg);
+}
+
+/* BOTONES */
+
+.button{
+  margin-top:12px;
+  border:1px solid #e9c77d;
+  background:linear-gradient(135deg,#e9c77d,#bd8a3e);
+  color:#10233c;
+  padding:12px 21px;
+  border-radius:30px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.button:active{
+  transform:scale(.96);
+}
+
+/* REGALO */
+
+.gift-area{
+  height:155px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.gift{
+  position:relative;
+  width:115px;
+  height:90px;
+  background:linear-gradient(135deg,#e63d4b,#9f1028);
+  border-radius:6px;
+  animation:float 2s infinite;
+}
+
+@keyframes float{
+  50%{transform:translateY(-10px)}
+}
+
+.gift:before{
+  content:"";
+  position:absolute;
+  left:46px;
+  width:22px;
+  height:100%;
+  background:#f4d18a;
+}
+
+.gift:after{
+  content:"";
+  position:absolute;
+  top:35px;
+  width:100%;
+  height:18px;
+  background:#f4d18a;
+}
+
+.lid{
+  position:absolute;
+  top:-18px;
+  left:-6px;
+  width:127px;
+  height:25px;
+  background:#ed5260;
+  border-radius:6px;
+  z-index:2;
+  transition:1s;
+}
+
+.open .lid{
+  transform:translate(20px,-40px) rotate(25deg);
+}
+
+.bow{
+  position:absolute;
+  top:-43px;
+  left:40px;
+  width:40px;
+  height:25px;
+  border:8px solid #f4d18a;
+  border-radius:50%;
+  z-index:3;
+}
+
+/* CARTA */
+
+.letter{
+  display:none;
+  animation:appear 1s;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.letter h2{
+  color:#f8dda1;
+  font-size:27px;
+  font-weight:normal;
+  margin-bottom:18px;
+}
+
+.letter p{
+  color:#e4edf7;
+  line-height:1.9;
+  font-size:15px;
+  margin-bottom:17px;
+}
+
+.special-message{
+  margin:25px 0;
+  padding:19px;
+  border:1px solid #d6b66d88;
+  border-radius:18px;
+  background:rgba(255,255,255,.05);
+  color:#f8dda1;
+  font-style:italic;
+  line-height:1.9;
+  font-size:15px;
+}
+
+.signature{
+  color:#f2d28c;
+  margin:20px;
+  font-style:italic;
+  font-size:20px;
+}
+
+.music{
+  background:transparent;
+  color:#f5d99b;
+}
+
+.footer{
+  margin-top:25px;
+  color:#aebed0;
+  font-size:11px;
+  letter-spacing:3px;
+}
+
+.hidden{
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="card">
+
+  <div class="top">UNA ÉPOCA PARA COMPARTIR</div>
+
+  <h1>Feliz Navidad</h1>
+
+  <p class="subtitle">
+    Que la magia de esta noche ilumine tu corazón
+    y llene tu hogar de amor, paz y felicidad. ❤️
+  </p>
+
+  <div class="divider">✦ ❄ ✦</div>
+
+  <!-- MUÑECO INFLABLE -->
+
+  <div class="snowman-area">
+    <div class="snowman">
+
+      <div class="snowman-body"></div>
+
+      <div class="snowman-head">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="nose"></div>
+      </div>
+
+      <div class="hat"></div>
+      <div class="scarf"></div>
+
+    </div>
+  </div>
+
+  <p style="color:#f5d99b;font-size:13px">
+    ☃️ ¡Un pequeño amigo llegó a celebrar contigo!
+  </p>
+
+  <div class="divider">✧ 🎁 ✧</div>
+
+  <!-- REGALO -->
+
+  <div class="gift-area" id="giftArea" onclick="openGift()">
+    <div class="gift" id="gift">
+      <div class="lid"></div>
+      <div class="bow"></div>
+    </div>
+  </div>
+
+  <p id="hint" style="color:#f3d99e;font-size:12px">
+    TOCA EL REGALO PARA DESCUBRIR TU SORPRESA
+  </p>
+
+  <!-- MENSAJE NAVIDEÑO -->
+
+  <div class="letter" id="letter">
+
+    <h2>Un deseo especial para ti ❤️</h2>
+
+    <p>
+      En esta Navidad quiero desearte de todo corazón
+      que la paz, el amor y la felicidad lleguen a tu hogar.
+
+      Que esta noche esté llena de momentos especiales,
+      sonrisas sinceras, abrazos de quienes más quieres
+      y recuerdos que permanezcan para siempre en tu corazón.
+    </p>
+
+    <p>
+      Que nunca te falten motivos para sonreír,
+      fuerzas para seguir adelante y esperanza
+      para cumplir cada uno de tus sueños.
+
+      Que el próximo año esté lleno de nuevas oportunidades,
+      aprendizajes, éxitos y muchas bendiciones.
+    </p>
+
+    <p>
+      Que cada dificultad se convierta en una enseñanza
+      y que cada nuevo día te regale una razón para agradecer.
+
+      Recuerda que lo más bonito de la Navidad no está
+      solamente en los regalos materiales, sino en compartir,
+      agradecer y valorar a las personas que nos rodean.
+    </p>
+
+    <p>
+      Gracias por formar parte de este año.
+      Espero que la magia de estas fechas ilumine tu camino
+      y que nunca pierdas la ilusión de seguir soñando.
+    </p>
+
+    <div class="special-message">
+      ✨ Si esta tarjeta llegó hasta ti, es porque quería
+      regalarte un pequeño momento de alegría.
+
+      Nunca olvides lo especial que es compartir,
+      agradecer y recibir buenos deseos. ❤️
+    </div>
+
+    <h2>¡Feliz Navidad! 🎄</h2>
+
+    <p>
+      Que la felicidad visite tu hogar,
+      que el amor permanezca en tu familia
+      y que la esperanza te acompañe durante todo el año.
+
+      Te deseo una hermosa Navidad y un próspero Año Nuevo.
+    </p>
+
+    <div class="signature">
+      Att: Jose Antonio
+    </div>
+
+    <button class="button" onclick="sharePage()">
+      ↗ Compartir felicitación
+    </button>
+
+    <br>
+
+    <button class="button music" id="musicBtn" onclick="toggleMusic()">
+      🎵 Activar música
+    </button>
+
+  </div>
+
+  <div class="footer">✨ NAVIDAD 2026 ✨</div>
+
+</div>
+
+<audio id="music" src="navidad.mp3" loop preload="auto"></audio>
+
+<script>
+
+let opened = false;
+let playing = false;
+
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+/* MÚSICA AUTOMÁTICA */
+
+async function startMusic(){
+
+  music.volume = 0.5;
+
+  try{
+    await music.play();
+
+    playing = true;
+    musicBtn.textContent = "🎵 Pausar música";
+
+  }catch(error){
+
+    playing = false;
+    musicBtn.textContent = "🎵 Toca aquí para activar la música";
+
+  }
+}
+
+window.addEventListener("load", startMusic);
+
+/* INTENTAR ACTIVAR AL PRIMER TOQUE */
+
+document.addEventListener("click", function(){
+
+  if(!playing){
+    startMusic();
+  }
+
+}, {once:true});
+
+/* ABRIR REGALO */
+
+function openGift(){
+
+  if(opened)return;
+
+  opened = true;
+
+  document.getElementById("gift").classList.add("open");
+  document.getElementById("hint").classList.add("hidden");
+
+  setTimeout(()=>{
+
+    document.getElementById("letter").style.display = "block";
+    document.getElementById("giftArea").style.display = "none";
+
+    if(!playing){
+      startMusic();
+    }
+
+  },900);
+}
+
+/* CONTROL DE MÚSICA */
+
+async function toggleMusic(){
+
+  if(playing){
+
+    music.pause();
+    playing = false;
+    musicBtn.textContent = "🎵 Reproducir música";
+
+  }else{
+
+    try{
+
+      await music.play();
+      playing = true;
+      musicBtn.textContent = "🎵 Pausar música";
+
+    }catch(error){
+
+      musicBtn.textContent = "🎵 Intenta activar la música";
+
+    }
+  }
+}
+
+/* COMPARTIR */
+
+async function sharePage(){
+
+  const data = {
+    title:"Feliz Navidad 🎄",
+    text:"Te comparto una sorpresa navideña. ❤️",
+    url:window.location.href
+  };
+
+  if(navigator.share){
+
+    try{
+      await navigator.share(data);
+    }catch(error){}
+
+  }else{
+
+    try{
+      await navigator.clipboard.writeText(window.location.href);
+      alert("¡Enlace copiado! Ya puedes compartirlo.");
+
+    }catch(error){
+
+      alert("Copia el enlace de la página para compartirlo.");
+
+    }
+  }
+}
+
+/* NIEVE ANIMADA */
+
+for(let i=0;i<40;i++){
+
+  const s = document.createElement("div");
+
+  s.className = "snow";
+  s.textContent = Math.random() > .5 ? "❄" : "✧";
+  s.style.left = Math.random()*100+"vw";
+  s.style.fontSize = (10+Math.random()*13)+"px";
+  s.style.opacity = Math.random();
+  s.style.animationDuration = (5+Math.random()*9)+"s";
+  s.style.animationDelay = Math.random()*8+"s";
+
+  document.body.appendChild(s);
+}
+
+</script>
+
+</body>
+</html>
